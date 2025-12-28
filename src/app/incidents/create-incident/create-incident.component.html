@@ -1,0 +1,112 @@
+<style>
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background: #f3f4f6;
+  padding: 40px 20px;
+}
+
+/* Container formulaire */
+.incident-form-container {
+  max-width: 500px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 32px 28px;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  animation: fadeIn 0.5s ease;
+}
+
+/* Titre du formulaire */
+.incident-form-container h2 {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 28px;
+  color: #0f172a;
+}
+
+/* Labels et inputs */
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #3b82f6;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.25);
+}
+
+/* Bouton */
+button {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #349681, #398d7f);
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(66, 216, 204, 0.45);
+}
+
+/* Animation fadeIn */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<div class="incident-form-container">
+
+  <form (ngSubmit)="submitIncident()">
+
+  <label for="title">Titre</label>
+  <input type="text" id="title" placeholder="Titre de l'incident" [(ngModel)]="incident.title" name="title" required />
+
+  <label for="description">Description</label>
+  <textarea id="description" placeholder="Description détaillée" [(ngModel)]="incident.description" name="description" rows="4" required></textarea>
+
+  <label for="location">Localisation</label>
+  <input type="text" id="location" placeholder="Localisation" [(ngModel)]="incident.location" name="location" required />
+
+  <label for="status">Status</label>
+  <select id="status" [(ngModel)]="incident.status" name="status">
+    <option value="open">Open</option>
+    <option value="in_progress">In Progress</option>
+    <option value="closed">Closed</option>
+  </select>
+
+  <label for="reportedBy">Déclaré par</label>
+  <input type="text" id="reportedBy" placeholder="Nom de l'agent" [(ngModel)]="incident.reportedBy" name="reportedBy" required />
+
+
+
+
+  <button type="submit">Déclarer</button>
+</form>
+
+</div>

@@ -1,0 +1,161 @@
+<style>
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  padding: 20px;
+}
+
+/* Titre de la page */
+h2 {
+  color: #1e293b;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* Bouton Ajouter moderne */
+a[routerLink="/incidents/create"] {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 12px;
+  text-decoration: none;
+  box-shadow: 0 6px 15px rgba(79, 172, 254, 0.35);
+  transition: all 0.3s ease;
+  font-size: 16px;
+}
+
+a[routerLink="/incidents/create"]:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 25px rgba(79, 172, 254, 0.45);
+}
+
+/* Tableau moderne */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  font-size: 15px;
+}
+
+/* En-tête du tableau */
+thead {
+  background: linear-gradient(135deg, #3da379, #56c0b2);
+  color: #ffffff;
+}
+
+th, td {
+  padding: 16px 18px;
+  text-align: left;
+}
+
+th {
+  font-weight: 600;
+}
+
+/* Lignes alternées */
+tbody tr:nth-child(even) {
+  background: #f1f5f9;
+}
+
+/* Hover sur ligne */
+tbody tr:hover {
+  background: #e0f2fe;
+  transition: background 0.25s ease;
+}
+
+/* Liens dans le tableau */
+td a {
+  color: #60ccb1;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+td a:hover {
+  color: #41bd9e;
+}
+
+/* Texte de chargement */
+ng-template p {
+  text-align: center;
+  color: #64748b;
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+/* Responsive pour mobile */
+@media (max-width: 768px) {
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+  tr {
+    margin-bottom: 16px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  th {
+    display: none;
+  }
+  td {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #334155;
+    flex-basis: 45%;
+  }
+  td a {
+    flex-basis: 50%;
+    text-align: right;
+  }
+}
+</style>
+
+<h2>Liste des incidents</h2>
+
+
+
+<div *ngIf="incidents$ | async as incidents; else loading">
+  <table>
+    <thead>
+      <tr>
+        <th>Titre</th>
+        <th>Description</th>
+        <th>Localisation</th>
+        <th>Status</th>
+        <th>Déclaré par</th>
+        <th>Détails</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let incident of incidents">
+        <td data-label="Titre">{{ incident.title }}</td>
+        <td data-label="Description">{{ incident.description }}</td>
+        <td data-label="Localisation">{{ incident.location }}</td>
+        <td data-label="Status">{{ incident.status }}</td>
+        <td data-label="Déclaré par">{{ incident.reportedBy }}</td>
+        <td data-label="Détails">
+          <a [routerLink]="['/incidents', incident.id]">Voir le détail</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<ng-template #loading>
+  <p>Chargement des incidents...</p>
+</ng-template>

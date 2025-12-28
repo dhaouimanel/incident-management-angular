@@ -1,0 +1,366 @@
+<div class="register-container">
+  <div class="register-card">
+    <h2 class="title">Créer un compte</h2>
+    <p class="subtitle">Rejoignez notre plateforme de gestion d'incidents</p>
+
+    <form [formGroup]="form" (ngSubmit)="register()">
+      <div class="form-group">
+        <label for="email">Email professionnel</label>
+        <input 
+          id="email"
+          formControlName="email" 
+          type="email" 
+          placeholder="exemple@entreprise.com" 
+          class="form-input"
+        />
+        <div *ngIf="form.get('email')?.touched && form.get('email')?.invalid" class="error-messages">
+          <small *ngIf="form.get('email')?.errors?.['required']">❌ Email requis</small>
+          <small *ngIf="form.get('email')?.errors?.['email']">❌ Format d'email invalide</small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input 
+          id="password"
+          formControlName="password" 
+          type="password" 
+          placeholder="Minimum 6 caractères" 
+          class="form-input"
+        />
+        <div *ngIf="form.get('password')?.touched && form.get('password')?.invalid" class="error-messages">
+          <small *ngIf="form.get('password')?.errors?.['required']">❌ Mot de passe requis</small>
+          <small *ngIf="form.get('password')?.errors?.['minlength']">❌ Minimum 6 caractères requis</small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="role">Sélectionnez votre rôle</label>
+        <select 
+          id="role"
+          formControlName="role" 
+          class="form-select"
+        >
+          <option value="" disabled selected>Choisissez un rôle</option>
+          <option value="agent">👨‍💼 Agent - Déclare et suit les incidents</option>
+          <option value="admin">👑 Administrateur - Gère le système</option>
+        </select>
+      </div>
+
+      <div *ngIf="error" class="error-alert">
+        ⚠️ {{ error }}
+      </div>
+
+      <button type="submit" [disabled]="loading || form.invalid" class="submit-btn">
+        <span *ngIf="!loading">Créer mon compte</span>
+        <span *ngIf="loading">
+          <span class="spinner"></span> Création en cours...
+        </span>
+      </button>
+    </form>
+
+    <div class="register-footer">
+      <p>Déjà inscrit ? <a routerLink="/login" class="login-link">Connectez-vous ici</a></p>
+      <p class="terms">
+        En vous inscrivant, vous acceptez nos 
+        <a href="#" class="terms-link">Conditions d'utilisation</a> et 
+        <a href="#" class="terms-link">Politique de confidentialité</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .register-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 40px 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .register-card {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    padding: 45px 40px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  .register-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+  }
+
+  .title {
+    color: #2d3748;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: #718096;
+    font-size: 16px;
+    margin-bottom: 35px;
+    font-weight: 400;
+  }
+
+  .form-group {
+    margin-bottom: 25px;
+  }
+
+  label {
+    display: block;
+    color: #4a5568;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .form-input, .form-select {
+    width: 100%;
+    padding: 16px 18px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #f8fafc;
+    color: #2d3748;
+  }
+
+  .form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+    background-size: 20px;
+    cursor: pointer;
+  }
+
+  .form-input:focus, .form-select:focus {
+    outline: none;
+    border-color: #4facfe;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(79, 172, 254, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .form-input::placeholder {
+    color: #a0aec0;
+  }
+
+  .error-messages {
+    margin-top: 8px;
+  }
+
+  small {
+    display: block;
+    color: #e53e3e;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 4px;
+    padding-left: 5px;
+  }
+
+  .error-alert {
+    background: linear-gradient(135deg, #fed7d7 0%, #feb2b2 100%);
+    border-left: 4px solid #fc8181;
+    color: #c53030;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    animation: slideIn 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-top: 10px;
+    letter-spacing: 0.3px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(79, 172, 254, 0.4);
+    background: linear-gradient(135deg, #3b9ef5 0%, #00d9f3 100%);
+  }
+
+  .submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .submit-btn:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 0.8s linear infinite;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  .register-footer {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+  }
+
+  .register-footer p {
+    color: #718096;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+
+  .login-link {
+    color: #4facfe;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+    position: relative;
+    padding-bottom: 2px;
+  }
+
+  .login-link:hover {
+    color: #3b9ef5;
+    text-decoration: underline;
+  }
+
+  .terms {
+    font-size: 13px;
+    color: #a0aec0;
+    line-height: 1.5;
+  }
+
+  .terms-link {
+    color: #718096;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .terms-link:hover {
+    color: #4facfe;
+    text-decoration: underline;
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .register-card {
+      max-width: 90%;
+      padding: 35px 25px;
+      border-radius: 16px;
+    }
+    
+    .title {
+      font-size: 28px;
+    }
+    
+    .subtitle {
+      font-size: 14px;
+    }
+    
+    .form-input, .form-select {
+      padding: 14px 16px;
+    }
+    
+    .submit-btn {
+      padding: 16px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .register-container {
+      padding: 20px 15px;
+    }
+    
+    .register-card {
+      padding: 30px 20px;
+    }
+    
+    .title {
+      font-size: 24px;
+    }
+  }
+
+  /* Effet de focus visible pour l'accessibilité */
+  .form-input:focus-visible,
+  .form-select:focus-visible {
+    outline: 2px solid #4facfe;
+    outline-offset: 2px;
+  }
+</style>

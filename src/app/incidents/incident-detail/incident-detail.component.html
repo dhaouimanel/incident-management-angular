@@ -1,0 +1,108 @@
+<style>
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  padding: 20px;
+}
+
+/* Titre */
+h2 {
+  color: #1e293b;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+/* Paragraphe */
+p {
+  font-size: 16px;
+  color: #334155;
+  margin-bottom: 12px;
+}
+
+/* Boutons de status */
+button {
+  padding: 10px 20px;
+  margin-right: 10px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+/* Couleurs spécifiques aux status */
+button:nth-child(1) { background-color: #3b82f6; }      /* Open - Bleu */
+button:nth-child(1):hover { background-color: #2563eb; }
+
+button:nth-child(2) { background-color: #facc15; color: #1e293b; } /* In Progress - Jaune */
+button:nth-child(2):hover { background-color: #eab308; }
+
+button:nth-child(3) { background-color: #10b981; }      /* Closed - Vert */
+button:nth-child(3):hover { background-color: #059669; }
+
+/* Lien retour */
+a[routerLink="/incidents"] {
+  display: inline-block;
+  margin-top: 20px;
+  text-decoration: none;
+  color: #3b82f6;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+a[routerLink="/incidents"]:hover {
+  color: #1e40af;
+}
+
+/* Container général */
+div {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  max-width: 600px;
+  margin: auto;
+}
+
+/* Texte de chargement */
+ng-template p {
+  text-align: center;
+  color: #64748b;
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
+</style>
+
+<div *ngIf="incident$ | async as incident; else loading">
+  <h2>{{ incident.title }}</h2>
+  <p>{{ incident.description }}</p>
+  <p><strong>Localisation:</strong> {{ incident.location }}</p>
+  <p><strong>Status:</strong> {{ incident.status }}</p>
+  <p><strong>Déclaré par:</strong> {{ incident.reportedBy }}</p>
+
+  <div>
+    <button (click)="updateStatus('open')">Open</button>
+    <button (click)="updateStatus('in_progress')">In Progress</button>
+    <button (click)="updateStatus('closed')">Closed</button>
+  </div>
+
+  <a routerLink="/incidents">⬅ Retour à la liste</a>
+</div>
+
+<ng-template #loading>
+  <p>Chargement...</p>
+</ng-template>
